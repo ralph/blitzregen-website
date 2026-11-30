@@ -130,3 +130,32 @@ footer {
 }
 footer nav { display: flex; gap: 16px; }
 footer a { color: var(--text-2); }
+footer .legal { flex-basis: 100%; font-size: 12px; opacity: 0.85; }
+
+/* Abschluss: kostenlos, App Store, Bewertung, Kaffee (wie bei Birthday Butler) */
+.final {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-top: 56px; text-align: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: clamp(24px, 3vw, 36px);
+  padding: clamp(36px, 6vw, 64px) clamp(16px, 4vw, 48px);
+}
+.final::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(50% 60% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+}
+.final-icon {
+  display: block; width: 136px; height: 136px; margin: 0 auto 18px; border-radius: 22.5%;
+  box-shadow: 0 14px 30px -8px rgba(28, 79, 176, 0.45);
+}
+.final h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.final .nowrap { white-space: nowrap; }
+.final .sub { margin: 16px auto 0; max-width: 34em; color: var(--text-2); font-size: 18px; }
+.store-badge { display: inline-block; margin-top: 28px; line-height: 0; border-radius: 10px; }
+.store-badge img { height: 56px; width: auto; }
+.final .more { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; }
+.pill-link {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
+  color: var(--text); border: 1px solid var(--line); background: var(--card); padding: 9px 16px; border-radius: 999px;
+}
+.pill-link:hover { background: var(--bg); }
+.pill-link .i { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
