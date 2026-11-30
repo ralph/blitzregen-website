@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blitzregen – Regenradar für Deutschland</title>
-  <meta name="description" content="Blitzregen zeigt, wann es regnet: animiertes Regenradar für Deutschland von −2 bis +2 Stunden und eine Kurzvorhersage für deinen Ort. Schnell, ohne Werbung, ohne Tracking.">
+  <meta name="description" content="Blitzregen zeigt, wann es regnet: animiertes Regenradar für Deutschland von −2 bis +2 Stunden, eine Kurzvorhersage für deinen Ort und auf Wunsch die nächsten 24 Stunden. Für iPhone, iPad, Mac, Apple Watch und Apple TV. Schnell, ohne Werbung, ohne Tracking.">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -29,12 +29,12 @@
     <div class="hero">
       <div class="hero-text">
         <h1>Regen ab 23:05.</h1>
-        <p class="lead">Blitzregen ist ein Regenradar für Deutschland. Es zeigt dir in Sekunden, ob und wann es bei dir regnet – für die nächsten zwei Stunden.</p>
+        <p class="lead">Blitzregen ist ein Regenradar für Deutschland. Es zeigt dir in Sekunden, ob und wann es bei dir regnet – auf die Minute für die nächsten zwei Stunden, auf Wunsch für die nächsten 24.</p>
         <div class="actions">
-          <a class="badge" href="https://radar.blitzregen.de">Im Browser öffnen</a>
-          <span class="badge secondary">Bald im App Store</span>
+          <a class="badge" href="https://apps.apple.com/de/app/blitzregen-regenradar/id6825722301">Im App Store laden</a>
+          <a class="badge secondary" href="https://radar.blitzregen.de">Im Browser öffnen</a>
         </div>
-        <p class="muted" style="color: var(--text-2); font-size: 15px; margin-top: 14px">Im Browser unter <a href="https://radar.blitzregen.de">radar.blitzregen.de</a>, bald auch für iPhone, iPad, Mac und Apple Watch.</p>
+        <p class="muted" style="color: var(--text-2); font-size: 15px; margin-top: 14px">Für iPhone, iPad, Mac, Apple Watch und Apple TV, kostenlos. Im Browser unter <a href="https://radar.blitzregen.de">radar.blitzregen.de</a>.</p>
         <div class="scale" aria-hidden="true">
           <span style="background: var(--c1)"></span><span style="background: var(--c2)"></span>
           <span style="background: var(--c3)"></span><span style="background: var(--c4)"></span>
@@ -64,12 +64,24 @@
           <p>Wie stark es regnet und wie wahrscheinlich Regen ist – als Diagramm für die nächsten zwei Stunden.</p>
         </div>
         <div class="card">
+          <h3>24 Stunden</h3>
+          <p>Der gemessene Regen der letzten 24 Stunden und die Vorhersage für die nächsten – mit Schnee, Schneeregen und Warnung vor gefrierendem Regen.</p>
+        </div>
+        <div class="card">
+          <h3>Wind</h3>
+          <p>Fließende Partikel zeigen Richtung und Stärke des Windes für die nächsten 24 Stunden.</p>
+        </div>
+        <div class="card">
           <h3>Schnell</h3>
           <p>Die Radardaten werden auf dem Server aufbereitet. Die App lädt nur fertige Bilder und kleine Antworten.</p>
         </div>
         <div class="card">
           <h3>Hell &amp; Dunkel</h3>
           <p>Zwei abgestimmte Farbpaletten, die automatisch dem Erscheinungsbild deines Geräts folgen.</p>
+        </div>
+        <div class="card">
+          <h3>Auf allen Geräten</h3>
+          <p>iPhone, iPad, Mac, Apple Watch und Apple TV. Deine Favoriten kommen über iCloud auf alle Geräte.</p>
         </div>
         <div class="card">
           <h3>Ohne Werbung, ohne Tracking</h3>
@@ -84,7 +96,7 @@
         <p>Fragen, Fehler oder Wünsche? Schreib an <a href="mailto:ralph@blitzregen.de">ralph@blitzregen.de</a>.</p>
 
         <h3>Woher kommen die Daten?</h3>
-        <p>Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert. Datenbasis: <a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a> (CC BY 4.0).</p>
+        <p>Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert, dazu die Niederschlagsart (HYMEC). Für 24 Stunden kommen der gemessene Niederschlag (RADOLAN), das Wettermodell ICON-D2 und die Stationsvorhersage MOSMIX hinzu; der Wind stammt ebenfalls aus ICON-D2. Datenbasis: <a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a> (CC BY 4.0).</p>
 
         <h3>Wie genau ist die Vorhersage?</h3>
         <p>Die Vorhersage schreibt die Bewegung der Regengebiete fort. Für die nächste Stunde ist das meist sehr zuverlässig; Schauer, die sich neu bilden, kann sie nicht vorhersehen. Die Regenchance ist eine Schätzung aus der Umgebung des Ortes.</p>
