@@ -1,0 +1,113 @@
+/* Blitzregen website. The colours are the apps' ("Klar" light, "Nacht" dark) and follow the system through
+   light-dark(). Tokens live in @theme, so Tailwind utilities (bg-card, text-muted, fill-r3, …) use them. */
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/assets/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
+
+  --color-bg: light-dark(#f2f2f7, #0f1115);
+  --color-card: light-dark(#ffffff, #1a1d23);
+  --color-line: light-dark(#e3e4e8, #2a2e36);
+  --color-ink: light-dark(#14171c, #f4f5f7);
+  --color-muted: light-dark(#4e5560, #a9afba);
+  --color-accent: light-dark(#1c4fb0, #4c9bff);
+  --color-on-accent: light-dark(#ffffff, #0f1115);
+  --color-bolt: light-dark(#f2b33d, #f2c14e);
+  --color-land: light-dark(#ffffff, #1a1d23);
+  --color-border: light-dark(#c9cdd6, #3a404b);
+
+  /* The radar scales, light to heavy rain. */
+  --color-r1: light-dark(#d4ebf8, #1c4e80);
+  --color-r2: light-dark(#a3d2f2, #1f7a9e);
+  --color-r3: light-dark(#62aee6, #23a7a0);
+  --color-r4: light-dark(#2c80d2, #6bc46b);
+  --color-r5: light-dark(#1c4fb0, #e3d04a);
+  --color-r6: light-dark(#f2b33d, #f29a3a);
+  --color-r7: light-dark(#e8762a, #ee5a3a);
+  --color-r8: light-dark(#c2410c, #f23a8a);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font: 17px/1.55 var(--font-sans);
+    overflow-x: clip;
+    hyphens: auto;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.05;
+    text-wrap: balance;
+    hyphens: manual;
+  }
+  a {
+    color: var(--color-accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Datenschutz and Impressum: long text. */
+@layer components {
+  .prose {
+    max-width: 760px;
+  }
+  .prose h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .prose .intro {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+  .prose h2 {
+    margin: 40px 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .prose h3 {
+    margin: 26px 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .prose p + p {
+    margin-top: 12px;
+  }
+  .prose address {
+    font-style: normal;
+  }
+}

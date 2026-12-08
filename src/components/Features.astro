@@ -1,0 +1,123 @@
+---
+// What the app does: six cards with a small illustration each, drawn in their end state; motion.ts animates the
+// classes and ids. Two plain cards follow.
+const card = 'feature flex flex-col gap-3 rounded-3xl border border-line bg-card p-6';
+const art = 'h-auto w-full';
+const h3 = 'text-[22px] font-bold';
+const bars = [
+  [14, 'fill-r1'], [26, 'fill-r2'], [40, 'fill-r3'], [58, 'fill-r4'], [80, 'fill-r6'],
+  [94, 'fill-r7'], [66, 'fill-r5'], [36, 'fill-r3'], [18, 'fill-r2'], [8, 'fill-r1'],
+] as const;
+---
+<section class="mt-[clamp(72px,10vw,128px)]" aria-labelledby="features">
+  <h2 id="features" class="text-[clamp(32px,4vw,48px)] font-extrabold tracking-[-0.02em]">Was Blitzregen kann</h2>
+  <div class="feat-grid mt-7 grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
+    <div class={card}>
+      <svg class:list={[art, 'intensity']} viewBox="0 0 280 120" aria-hidden="true">
+        {bars.map(([h, fill], i) => <rect class:list={['bar', fill]} x={10 + i * 26} y={110 - h} width="18" height={h} rx="4" />)}
+        <g id="line23">
+          <path class="stroke-ink" d="M58 8 V114" stroke-width="1.5" stroke-dasharray="4 4" />
+          <text class="fill-ink text-[12px] font-semibold" x="64" y="16">23:05</text>
+        </g>
+      </svg>
+      <h3 class={h3}>Intensität und Regenchance</h3>
+      <p class="text-muted">Wie stark es regnet und wie wahrscheinlich Regen ist, als Diagramm für die nächsten zwei Stunden.</p>
+    </div>
+
+    <div class={card}>
+      <svg class:list={[art, 'day']} viewBox="0 0 280 120" aria-hidden="true">
+        <g class="p24 fill-r3"><path d="M36 40 q8 14 0 20 q-8 -6 0 -20Z" /></g>
+        <g class="p24 stroke-r3" stroke-width="3" stroke-linecap="round"><path d="M106 36 v28 M92 44 l28 12 M92 56 l28 -12" /></g>
+        <g class="p24">
+          <path class="fill-r3" d="M174 34 q6 10 0 15 q-6 -5 0 -15Z" />
+          <path class="stroke-r3" d="M174 56 v14 M167 59 l14 8 M167 67 l14 -8" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+        <g id="warn" class="p24 stroke-r7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M244 30 L270 74 H218Z" /><path d="M244 46 v12 M244 65 v0.5" />
+        </g>
+        <path class="stroke-border" d="M10 96 H270" stroke-width="2" />
+        <g class="fill-muted text-[11px]" text-anchor="middle">
+          <text x="36" y="114">Regen</text><text x="106" y="114">Schnee</text><text x="174" y="114">Schneeregen</text><text x="244" y="114">Glätte</text>
+        </g>
+      </svg>
+      <h3 class={h3}>24 Stunden</h3>
+      <p class="text-muted">Der gemessene Regen der letzten 24 Stunden und die Vorhersage für die nächsten, mit Schnee, Schneeregen und Warnung vor gefrierendem Regen.</p>
+    </div>
+
+    <div class={card}>
+      <svg class:list={[art, 'windart']} viewBox="0 0 280 120" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-width="3">
+          <path class="wind stroke-r3" d="M10 30 C80 10 140 50 270 26" />
+          <path class="wind stroke-r4" d="M10 60 C90 40 160 80 270 56" />
+          <path class="wind stroke-r2" d="M10 90 C70 74 150 110 270 86" />
+        </g>
+      </svg>
+      <h3 class={h3}>Wind</h3>
+      <p class="text-muted">Fließende Partikel zeigen Richtung und Stärke des Windes für die nächsten 24 Stunden.</p>
+    </div>
+
+    <div class={card}>
+      <svg class:list={[art, 'nap']} viewBox="0 0 280 120" aria-hidden="true">
+        <path class="fill-border" d="M126 104 L134 66 H146 L154 104Z" />
+        <g id="dish">
+          <path class="fill-muted" d="M112 64 Q140 24 168 64Z" />
+          <path class="stroke-muted" d="M140 54 L156 36" stroke-width="3" stroke-linecap="round" />
+          <circle class="fill-muted" cx="157" cy="35" r="4" />
+        </g>
+        <g class="fill-muted font-display font-extrabold">
+          <text class="zz text-[16px]" x="176" y="40">z</text>
+          <text class="zz text-[22px]" x="190" y="24">Z</text>
+        </g>
+        <path class="stroke-border" d="M20 104 H260" stroke-width="2" />
+      </svg>
+      <h3 class={h3}>Keine Radardaten? Dann sagt sie das.</h3>
+      <p class="text-muted">Fällt ein Radar des DWD aus oder wird gewartet, zeigt Blitzregen ehrlich, dass es nichts weiß, statt „trocken“ zu melden.</p>
+    </div>
+
+    <div class={card}>
+      <svg class:list={[art, 'devs']} viewBox="0 0 280 120" aria-hidden="true">
+        <g class="stroke-muted" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="screen" x="12" y="64" width="30" height="44" rx="6" />
+          <rect class="screen" x="62" y="58" width="44" height="50" rx="6" />
+          <path class="screen" d="M120 54 h64 v40 h-64Z" /><path d="M112 102 h80" />
+          <rect class="screen" x="204" y="62" width="30" height="22" rx="3" /><path d="M210 92 h18" />
+          <rect class="screen" x="248" y="78" width="22" height="26" rx="6" />
+        </g>
+        <path id="hopdrop" class="fill-r4" d="M259 44 q9 14 0 21 q-9 -7 0 -21Z" />
+      </svg>
+      <h3 class={h3}>Auf allen Geräten</h3>
+      <p class="text-muted">iPhone, iPad, Mac, Apple Watch und Apple TV. Deine Favoriten kommen über iCloud auf alle Geräte.</p>
+    </div>
+
+    <div class={card}>
+      <svg class:list={[art, 'theme']} viewBox="0 0 280 120" aria-hidden="true">
+        <circle id="sun" class="fill-bolt" cx="100" cy="60" r="34" />
+        <g id="moon"><circle class="fill-accent" cx="186" cy="60" r="32" /><circle class="fill-card" cx="202" cy="48" r="28" /></g>
+        <path class="stroke-line" d="M140 14 V106" stroke-width="2" />
+      </svg>
+      <h3 class={h3}>Hell und Dunkel</h3>
+      <p class="text-muted">Zwei abgestimmte Farbpaletten, die automatisch dem Erscheinungsbild deines Geräts folgen. Diese Seite auch.</p>
+    </div>
+  </div>
+
+  <div class="mt-[18px] grid gap-[18px] md:grid-cols-2">
+    <div class="feature rounded-3xl border border-line bg-card p-6">
+      <h3 class={h3}>Schnell</h3>
+      <p class="mt-2 text-muted">Die Radardaten werden auf dem Server aufbereitet. Die App lädt nur fertige Bilder und kleine Antworten.</p>
+    </div>
+    <div class="feature rounded-3xl border border-line bg-card p-6">
+      <h3 class={h3}>Ohne Werbung, ohne Tracking</h3>
+      <p class="mt-2 text-muted">Kein Konto, keine Analyse, keine Werbung. Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* A screen lights up when the hopping drop lands on it (motion.ts). */
+  .screen {
+    transition: fill 0.25s;
+  }
+  .screen.lit {
+    fill: var(--color-r1);
+  }
+</style>

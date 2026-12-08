@@ -1,0 +1,31 @@
+---
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const links = [
+  { href: 'https://radar.blitzregen.de', label: 'Radar im Browser' },
+  { href: '/#support', label: 'Support' },
+  { href: '/datenschutz.html', label: 'Datenschutz' },
+  { href: '/impressum.html', label: 'Impressum' },
+];
+---
+<header class="flex flex-wrap items-center justify-between gap-3 py-6">
+  <a class="flex items-center gap-2.5 text-ink no-underline" href="/" aria-current={path === '/' ? 'page' : undefined}>
+    <img class="size-9 rounded-[9px]" src="/img/icon.png" width="36" height="36" alt="" />
+    <span class="font-display text-[21px] font-extrabold">Blitzregen</span>
+  </a>
+  <nav class="flex flex-wrap gap-x-5 gap-y-1 text-[15px]" aria-label="Hauptnavigation">
+    {
+      links.map((link) => (
+        <a
+          class="text-muted no-underline hover:text-accent aria-[current=page]:text-accent"
+          href={link.href}
+          aria-current={link.href === path ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
