@@ -114,6 +114,13 @@ function timeTravel() {
   // "jetzt") and marks the frame it is on.
   const frames = gsap.utils.toArray<HTMLElement>('.tt-frame');
   let current = frames.findIndex((frame) => frame.classList.contains('is-current'));
+  const mark = (now: number) => {
+    if (now === current) return;
+    frames[current]?.classList.remove('is-current');
+    frames[now].classList.add('is-current');
+    current = now;
+  };
+  mark(0); // the tween below starts the slider at −2 h
   gsap.fromTo(
     '.timetravel',
     { '--p': 0 },
@@ -125,13 +132,7 @@ function timeTravel() {
         start: 'top 75%',
         end: 'bottom 35%',
         scrub: 0.6,
-        onUpdate: (self) => {
-          const now = Math.round(self.progress * (frames.length - 1));
-          if (now === current) return;
-          frames[current]?.classList.remove('is-current');
-          frames[now].classList.add('is-current');
-          current = now;
-        },
+        onUpdate: (self) => mark(Math.round(self.progress * (frames.length - 1))),
       },
     },
   );
@@ -177,6 +178,7 @@ function features() {
   gsap.set('#dish', { svgOrigin: DISH });
   const nap = gsap
     .timeline({ repeat: -1, paused: true })
+    .set('.nap .zz', { opacity: 0 })
     .to('#dish', { rotation: 14, duration: 1.6, ease: 'sine.inOut' })
     .fromTo(
       '.nap .zz',
