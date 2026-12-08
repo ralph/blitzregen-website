@@ -127,12 +127,15 @@ function timeTravel() {
     {
       '--p': 1,
       ease: 'none',
+      // From the tween, not the scroll position, so the highlight follows the smoothed slider.
+      onUpdate() {
+        mark(Math.round(this.progress() * (frames.length - 1)));
+      },
       scrollTrigger: {
         trigger: '.timetravel',
         start: 'top 75%',
         end: 'bottom 35%',
         scrub: 0.6,
-        onUpdate: (self) => mark(Math.round(self.progress * (frames.length - 1))),
       },
     },
   );

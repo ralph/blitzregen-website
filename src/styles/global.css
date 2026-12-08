@@ -1,5 +1,5 @@
-/* Blitzregen website. The colours are the apps' ("Klar" light, "Nacht" dark) and follow the system through
-   light-dark(). Tokens live in @theme, so Tailwind utilities (bg-card, text-muted, fill-r3, …) use them. */
+/* Blitzregen website. The colours are the apps' ("Klar" light, "Nacht" dark) and follow the system: @theme holds
+   the light values, a media query below the dark ones. Tokens live in @theme, so Tailwind utilities (bg-card, text-muted, fill-r3, …) use them. */
 @import 'tailwindcss';
 
 @font-face {
@@ -21,23 +21,45 @@
   --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
 
-  --color-bg: light-dark(#f2f2f7, #0f1115);
-  --color-card: light-dark(#ffffff, #1a1d23);
-  --color-line: light-dark(#e3e4e8, #2a2e36);
-  --color-ink: light-dark(#14171c, #f4f5f7);
-  --color-muted: light-dark(#4e5560, #a9afba);
-  --color-accent: light-dark(#1c4fb0, #4c9bff);
-  --color-bolt: light-dark(#f2b33d, #f2c14e);
-  --color-border: light-dark(#c9cdd6, #3a404b);
+  --color-bg: #f2f2f7;
+  --color-card: #ffffff;
+  --color-line: #e3e4e8;
+  --color-ink: #14171c;
+  --color-muted: #4e5560;
+  --color-accent: #1c4fb0;
+  --color-bolt: #f2b33d;
+  --color-border: #c9cdd6;
 
   /* The radar scales, light to heavy rain. */
-  --color-r1: light-dark(#d4ebf8, #1c4e80);
-  --color-r2: light-dark(#a3d2f2, #1f7a9e);
-  --color-r3: light-dark(#62aee6, #23a7a0);
-  --color-r4: light-dark(#2c80d2, #6bc46b);
-  --color-r5: light-dark(#1c4fb0, #e3d04a);
-  --color-r6: light-dark(#f2b33d, #f29a3a);
-  --color-r7: light-dark(#e8762a, #ee5a3a);
+  --color-r1: #d4ebf8;
+  --color-r2: #a3d2f2;
+  --color-r3: #62aee6;
+  --color-r4: #2c80d2;
+  --color-r5: #1c4fb0;
+  --color-r6: #f2b33d;
+  --color-r7: #e8762a;
+}
+
+/* The night palette. Not light-dark(), which Safari only knows since 17.5. Outside any layer, so it wins over
+   the light values Tailwind puts in its theme layer. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1115;
+    --color-card: #1a1d23;
+    --color-line: #2a2e36;
+    --color-ink: #f4f5f7;
+    --color-muted: #a9afba;
+    --color-accent: #4c9bff;
+    --color-bolt: #f2c14e;
+    --color-border: #3a404b;
+    --color-r1: #1c4e80;
+    --color-r2: #1f7a9e;
+    --color-r3: #23a7a0;
+    --color-r4: #6bc46b;
+    --color-r5: #e3d04a;
+    --color-r6: #f29a3a;
+    --color-r7: #ee5a3a;
+  }
 }
 
 @layer base {
@@ -64,6 +86,11 @@
   }
   a {
     color: var(--color-accent);
+    text-underline-offset: 0.15em;
+  }
+  /* Links in running text are underlined, so they don't rely on colour alone. */
+  :where(p, li, address, dd) > a {
+    text-decoration-line: underline;
   }
   :focus-visible {
     outline: 3px solid var(--color-accent);

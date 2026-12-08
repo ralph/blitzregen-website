@@ -69,11 +69,15 @@ jobs:
           rsync -a --delete --exclude=.git site/ pages/
           cd pages
           git add -A
-          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Website from ${GITHUB_SHA::7}"
-          git push origin gh-pages
-          # Pushes made with GITHUB_TOKEN don't start a Pages build from the branch, so ask for one.
+          if git diff --cached --quiet; then
+            echo "Nothing changed on gh-pages."
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Website from ${GITHUB_SHA::7}"
+            git push origin gh-pages
+          fi
+          # Pushes made with GITHUB_TOKEN don't start a Pages build from the branch, so ask for one, also on a
+          # rerun with nothing new to push.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
         env:
           GH_TOKEN: ${{ github.token }}
