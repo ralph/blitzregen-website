@@ -1,0 +1,68 @@
+---
+// The hero's weather situation, drawn in its end state: the rain band has reached Aurich, the umbrella is open,
+// rain falls on it. src/scripts/motion.ts plays the way there (ids below). Coordinates: src/data/germany.ts.
+import { germany } from '../data/germany';
+
+const cities = [
+  { name: 'Hamburg', x: 180, y: 105, dx: 8, dy: 4 },
+  { name: 'Berlin', x: 329, y: 176, dx: -29, dy: 20 },
+  { name: 'Köln', x: 48, y: 286, dx: 8, dy: 4 },
+  { name: 'München', x: 250, y: 480, dx: 8, dy: 4 },
+];
+---
+<svg
+  class="h-auto w-full max-w-[480px] overflow-visible"
+  viewBox="-100 -50 540 610"
+  role="img"
+  aria-label="Karte von Deutschland: Ein Regenband ist von der Nordsee nach Aurich gezogen. Dort hat sich ein Schirm geöffnet, darunter steht „Regen ab 23:05“."
+>
+  <path class="fill-card stroke-border" d={germany} stroke-width="1.5" stroke-linejoin="round"></path>
+  <g class="fill-muted text-[12px]">
+    {
+      cities.map((c) => (
+        <>
+          <circle cx={c.x} cy={c.y} r="3" />
+          <text x={c.x + c.dx} y={c.y + c.dy}>{c.name}</text>
+        </>
+      ))
+    }
+  </g>
+
+  <g id="band" opacity="0.9">
+    <ellipse class="fill-r2" cx="14" cy="80" rx="118" ry="50" transform="rotate(-35 14 80)"></ellipse>
+    <ellipse class="fill-r3" cx="24" cy="90" rx="80" ry="32" transform="rotate(-35 24 90)"></ellipse>
+    <ellipse class="fill-r5" cx="32" cy="96" rx="44" ry="17" transform="rotate(-35 32 96)"></ellipse>
+    <ellipse class="fill-r6" cx="38" cy="100" rx="18" ry="8" transform="rotate(-35 38 100)"></ellipse>
+  </g>
+  <g id="arrow" class="stroke-accent" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path id="arrow-line" d="M-34 150 Q0 176 46 124"></path>
+    <path id="arrow-head" d="M34 126 L47 122 L48 135"></path>
+  </g>
+
+  <g id="rain" class="stroke-r3" stroke-width="3" stroke-linecap="round">
+    <path d="M36 -26 l-4 12 M58 -38 l-4 12 M82 -34 l-4 12 M106 -22 l-4 12 M46 -6 l-3 8 M96 -4 l-3 8"></path>
+  </g>
+  <g id="umbrella">
+    <g id="canopy">
+      <path class="fill-accent stroke-bg" stroke-width="6" stroke-linejoin="round" paint-order="stroke" d="M19 74 Q71 6 123 74 Q110 64 97 74 Q84 64 71 74 Q58 64 45 74 Q32 64 19 74Z"></path>
+      <path id="bolt" class="fill-bolt" d="M77 20 L63 46 H73 L65 68 L89 38 H77 L85 20Z"></path>
+    </g>
+    <path class="stroke-ink" d="M71 74 V98 Q71 108 61 108 Q53 108 53 100" fill="none" stroke-width="4" stroke-linecap="round"></path>
+  </g>
+  <g id="shed" class="fill-r3" opacity="0">
+    <path d="M18 76 q4 7 0 11 q-4 -4 0 -11Z"></path>
+    <path d="M124 76 q4 7 0 11 q-4 -4 0 -11Z"></path>
+    <path d="M97 76 q4 7 0 11 q-4 -4 0 -11Z"></path>
+  </g>
+  <path id="hitdrop" class="fill-r3" d="M71 -40 q5 9 0 14 q-5 -5 0 -14Z" opacity="0"></path>
+
+  <circle id="pin-ring" class="stroke-accent" cx="71" cy="122" r="6" fill="none" stroke-width="2.5" opacity="0"></circle>
+  <circle class="fill-accent stroke-card" cx="71" cy="122" r="6" stroke-width="3"></circle>
+  <g transform="translate(112 118)">
+    <g id="callout">
+      <rect class="fill-card stroke-line" width="184" height="64" rx="16"></rect>
+      <text class="fill-muted text-[13px]" x="16" y="25">Aurich</text>
+      <text class="fill-ink text-[19px] font-bold" x="16" y="48">Regen ab 23:05</text>
+    </g>
+  </g>
+</svg>

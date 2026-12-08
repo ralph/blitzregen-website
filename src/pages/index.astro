@@ -1,0 +1,174 @@
+---
+// The home page. Every section is drawn in its end state; src/scripts/motion.ts animates it unless the visitor
+// asked for reduced motion.
+import Base from '../layouts/Base.astro';
+import HeroMap from '../components/HeroMap.astro';
+import TimeTravel from '../components/TimeTravel.astro';
+import Features from '../components/Features.astro';
+import { Picture } from 'astro:assets';
+import radar from '../assets/radar-hell.jpg';
+import intensity from '../assets/intensitaet-dunkel.jpg';
+
+const store = 'https://apps.apple.com/de/app/blitzregen-regenradar/id6825722301';
+const pill =
+  'inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-[9px] text-[15px] font-semibold text-ink no-underline hover:bg-bg';
+const pillIcon = 'size-[18px] flex-none fill-none stroke-accent stroke-[1.8]';
+const faq = [
+  {
+    q: 'Woher kommen die Daten?',
+    a: 'Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert, dazu die Niederschlagsart (HYMEC). Für 24 Stunden kommen der gemessene Niederschlag (RADOLAN), das Wettermodell ICON-D2 und die Stationsvorhersage MOSMIX hinzu; der Wind stammt ebenfalls aus ICON-D2. Datenbasis: Deutscher Wetterdienst (CC BY 4.0).',
+  },
+  {
+    q: 'Wie genau ist die Vorhersage?',
+    a: 'Die Vorhersage schreibt die Bewegung der Regengebiete fort. Für die nächste Stunde ist das meist sehr zuverlässig; Schauer, die sich neu bilden, kann sie nicht vorhersehen. Die Regenchance ist eine Schätzung aus der Umgebung des Ortes.',
+  },
+  {
+    q: 'Warum steht da „Keine Radardaten“?',
+    a: 'Fällt ein Radar des DWD aus oder wird gewartet, fehlen für einen Teil Deutschlands vorübergehend Daten. Blitzregen zeigt dann ehrlich, dass es nichts weiß, statt „trocken“ zu melden.',
+  },
+  {
+    q: 'Braucht die App meinen Standort?',
+    a: 'Nein. Du kannst jeden Ort über die Suche wählen. Den Standort fragt die App nur, wenn du „Mein Standort“ antippst, und nur während der Nutzung.',
+  },
+  {
+    q: 'Werden meine Favoriten synchronisiert?',
+    a: 'Ja, über deinen iCloud-Account zwischen deinen Geräten. Wir haben darauf keinen Zugriff.',
+  },
+];
+---
+<Base
+  path="/"
+  title="Blitzregen – Regenradar für Deutschland"
+  description="Blitzregen zeigt, wann es regnet: animiertes Regenradar für Deutschland von −2 bis +2 Stunden, eine Kurzvorhersage für deinen Ort und auf Wunsch die nächsten 24 Stunden. Für iPhone, iPad, Mac, Apple Watch und Apple TV. Schnell, ohne Werbung, ohne Tracking."
+>
+  <script is:inline slot="head">
+    // Hide the hero map (in-[.js-intro]:invisible) until motion.ts has set its start, so the end state doesn't
+    // flash first. If the script never runs, the class goes after 3 s and the picture shows as it is.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var root = document.documentElement;
+      root.classList.add('js-intro');
+      setTimeout(function () { root.classList.remove('js-intro'); }, 3000);
+    }
+  </script>
+
+  <section class="hero flex flex-wrap items-center gap-x-12 gap-y-8 pt-[clamp(8px,3vw,32px)]" aria-labelledby="title">
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-5">
+      <p class="tnum rounded-full border border-line bg-card px-3 py-1.5 font-display text-sm font-bold text-muted">
+        Aurich · <span id="clock-time">23:05</span> · <span id="clock-note">Regen setzt ein</span>
+      </p>
+      <h1 id="title" class="text-[clamp(48px,7vw,88px)] leading-[0.98] font-extrabold tracking-[-0.035em]">
+        Regen ab <span class="tnum">23:05</span>.
+      </h1>
+      <p class="max-w-[30em] text-[20px] text-muted">
+        Blitzregen ist ein Regenradar für Deutschland. Es zeigt dir in Sekunden, ob und wann es bei dir regnet: auf die
+        Minute für die nächsten zwei Stunden, auf Wunsch für die nächsten 24.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a class="leading-none" href={store} data-bolt="hero">
+          <img class="h-[52px] w-auto" src="/img/badge-app-store-de.svg" width="168" height="56" alt="Laden im App Store" />
+        </a>
+        <a
+          class="rounded-full px-5 py-3 font-semibold no-underline inset-ring-[1.5px] inset-ring-accent hover:bg-card"
+          href="https://radar.blitzregen.de">Im Browser öffnen</a
+        >
+      </div>
+      <p class="text-[15px] text-muted">Für iPhone, iPad, Mac, Apple Watch und Apple TV, kostenlos.</p>
+      <button
+        id="still"
+        class="cursor-pointer text-sm text-muted underline underline-offset-4 hover:text-ink"
+        type="button"
+        hidden>Animationen anhalten</button
+      >
+    </div>
+    <div class="flex min-w-0 flex-[1_1_360px] justify-center in-[.js-intro]:invisible">
+      <HeroMap />
+    </div>
+  </section>
+
+  <TimeTravel />
+  <Features />
+
+  <section class="screens section-gap flex flex-wrap items-center gap-12" aria-labelledby="screens-title">
+    <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
+      <h2 id="screens-title" class="section-title">So sieht’s in der App aus.</h2>
+      <p class="max-w-[30em] text-muted">
+        Links die Radarkarte mit einem Regenband, das auf Aurich zuzieht, rechts im dunklen Design die Regenintensität
+        für die nächsten zwei Stunden.
+      </p>
+    </div>
+    <div class="flex min-w-0 flex-[1_1_420px] justify-center gap-5 pb-8">
+      <Picture
+        class="shot-a h-auto w-full -rotate-3 rounded-[30px] border border-line"
+        pictureAttributes={{ class: 'w-[min(46%,240px)]' }}
+        src={radar}
+        formats={['avif', 'webp']}
+        loading="lazy"
+        alt="Blitzregen auf dem iPhone: Radarkarte von Nordwestdeutschland mit einem Regenband, das mit Pfeil auf Aurich zuzieht, Kurzvorhersage „Regen ab 13:35“ und Zeitleiste."
+      />
+      <Picture
+        class="shot-b h-auto w-full translate-y-7 rotate-3 rounded-[30px] border border-line"
+        pictureAttributes={{ class: 'w-[min(46%,240px)]' }}
+        src={intensity}
+        formats={['avif', 'webp']}
+        loading="lazy"
+        alt="Blitzregen im dunklen Design: Diagramm der Regenintensität in Aurich für die nächsten zwei Stunden mit Legende, „Regen ab 13:35“."
+      />
+    </div>
+  </section>
+
+  <section id="support" class="section-gap scroll-mt-6" aria-labelledby="support-title">
+    <h2 id="support-title" class="section-title">Support</h2>
+    <p class="mt-3 text-muted">
+      Fragen, Fehler oder Wünsche? Schreib an <a href="mailto:ralph@blitzregen.de">ralph@blitzregen.de</a>.
+    </p>
+    <div class="mt-7 grid gap-[18px] md:grid-cols-2">
+      {
+        faq.map(({ q, a }) => (
+          <div class="feature card">
+            <h3 class="text-[20px] font-bold">{q}</h3>
+            <p class="mt-2">{a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    class="final section-gap flex flex-col items-center gap-4 rounded-[clamp(24px,3vw,36px)] border border-line bg-card px-6 py-[clamp(40px,6vw,64px)] text-center"
+    aria-labelledby="final-title"
+  >
+    <div class="relative size-[136px]">
+      <img class="size-[136px] rounded-[22.5%]" src="/img/icon-320.png" width="160" height="160" loading="lazy" alt="" />
+      <div id="flash" class="absolute -inset-3.5 rounded-[30%] opacity-0 ring-6 ring-bolt"></div>
+    </div>
+    <h2 id="final-title" class="text-[clamp(32px,5vw,54px)] font-extrabold tracking-[-0.025em]">
+      Kostenlos. Ohne Werbung. <span class="whitespace-nowrap">Ohne In-App-Käufe.</span>
+    </h2>
+    <p class="max-w-[34em] text-[18px] text-muted">
+      Blitzregen kommt von einem unabhängigen Entwickler aus Deutschland. Kein Abo, kein Upsell und keine Pro-Version:
+      Radar, Kurzvorhersage, 24&nbsp;Stunden und Wind gehören zur App, auf all deinen Geräten. Einfach ein Regenradar, das
+      dir sagt, wann es regnet.
+    </p>
+    <a class="mt-3 leading-none" href={store} data-bolt="final">
+      <img class="h-14 w-auto" src="/img/badge-app-store-de.svg" width="168" height="56" alt="Laden im App Store" loading="lazy" />
+    </a>
+    <div class="mt-3 flex flex-wrap justify-center gap-x-3.5 gap-y-2.5">
+      <a class={pill} href={`${store}?action=write-review`}>
+        <svg class={pillIcon} viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" /></svg>
+        Gefällt’s dir? Bewerte die App
+      </a>
+      <a class={pill} href="https://coff.ee/ralphvdh">
+        <svg class:list={[pillIcon, 'overflow-visible']} viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+          <path class="steam" d="M8 3.5V6M12 3.5V6" />
+        </svg>
+        Spendier mir einen Kaffee
+      </a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/motion';
+</script>
+

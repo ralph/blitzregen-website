@@ -1,0 +1,83 @@
+# Every PR gets a build; a push to main also publishes the build to the gh-pages branch, which GitHub Pages
+# serves at www.blitzregen.de (public/CNAME).
+name: Website
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The build runs npm with a read-only token; only the deploy job, which runs no npm, may write.
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true # .nojekyll
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Check out gh-pages
+        run: |
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          found=0
+          git ls-remote --exit-code --heads "$url" gh-pages > /dev/null || found=$?
+          if [ "$found" = 0 ]; then
+            git clone -q --depth 1 --branch gh-pages "$url" pages
+          elif [ "$found" = 2 ]; then
+            # The first deploy (ls-remote found no such branch): start it empty.
+            git init -q -b gh-pages pages
+            git -C pages remote add origin "$url"
+          else
+            exit "$found"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Publish to gh-pages
+        run: |
+          rsync -a --delete --exclude=.git site/ pages/
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed on gh-pages."
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Website from ${GITHUB_SHA::7}"
+            git push origin gh-pages
+          fi
+          # Pushes made with GITHUB_TOKEN don't start a Pages build from the branch, so ask for one, also on a
+          # rerun with nothing new to push.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+        env:
+          GH_TOKEN: ${{ github.token }}

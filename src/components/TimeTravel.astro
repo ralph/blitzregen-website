@@ -1,0 +1,48 @@
+---
+// Radar from −2 h to +2 h: five frames of a rain band moving towards a place. The past is measured (solid
+// frames), the future extrapolated (dashed). Without JavaScript the slider stands at "jetzt"; motion.ts moves
+// it with the scroll position through --p (0 at −2 h, 1 at +2 h).
+const frames = ['−2 h', '−1 h', 'jetzt', '+1 h', '+2 h'];
+---
+<section class="timetravel section-gap" aria-labelledby="tt-title">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="tt-title" class="section-title max-w-[14em]">
+      Scroll durch die Zeit: −2 bis +2 Stunden.
+    </h2>
+    <p class="max-w-[30em] text-muted">
+      Die Radarkarte zeigt die letzten zwei Stunden und die Vorhersage für die nächsten zwei, in 5-Minuten-Schritten.
+      Was war, ist gemessen. Was kommt, schreibt Blitzregen aus der Bewegung der Regengebiete fort.
+    </p>
+  </div>
+  <ol class="mt-7 grid grid-cols-5 gap-[clamp(6px,1.2vw,14px)]" aria-label="Radarbilder von −2 bis +2 Stunden">
+    {
+      frames.map((label, i) => (
+        <li class:list={['tt-frame flex flex-col items-center gap-2', i === 2 && 'is-current']}>
+          <svg
+            class:list={[
+              'aspect-square h-auto w-full rounded-[clamp(10px,1.5vw,18px)] bg-card outline-[1.5px] -outline-offset-[1.5px] outline-line in-[.is-current]:outline-accent',
+              i > 2 && 'outline-dashed',
+            ]}
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+          >
+            <g transform={`translate(${-36 + i * 18} 0)`} opacity={i > 2 ? 0.75 : 1}>
+              <ellipse class="fill-r2" cx="40" cy="58" rx="34" ry="18" transform="rotate(-30 40 58)" />
+              <ellipse class="fill-r4" cx="44" cy="60" rx="20" ry="9" transform="rotate(-30 44 60)" />
+              <ellipse class="fill-r6" cx="46" cy="61" rx="8" ry="4" transform="rotate(-30 46 61)" />
+            </g>
+            <circle class="fill-accent stroke-card" cx="88" cy="64" r="5" stroke-width="2" />
+          </svg>
+          <span class="tnum text-sm font-semibold text-muted in-[.is-current]:text-accent">{label}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="relative mt-6 h-2 rounded bg-line" aria-hidden="true">
+    <div class="absolute inset-0 origin-left rounded bg-accent [scale:var(--p,0.5)_1]"></div>
+    <div class="absolute inset-0 [translate:calc(var(--p,0.5)*100%)_0]">
+      <div class="absolute top-1/2 left-0 size-[22px] -translate-1/2 rounded-full bg-card ring-3 ring-accent"></div>
+    </div>
+  </div>
+</section>
+
