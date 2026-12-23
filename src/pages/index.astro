@@ -16,11 +16,15 @@ const pillIcon = 'size-[18px] flex-none fill-none stroke-accent stroke-[1.8]';
 const faq = [
   {
     q: 'Woher kommen die Daten?',
-    a: 'Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert, dazu die Niederschlagsart (HYMEC). Für 24 Stunden kommen der gemessene Niederschlag (RADOLAN), das Wettermodell ICON-D2 und die Stationsvorhersage MOSMIX hinzu; der Wind stammt ebenfalls aus ICON-D2. Datenbasis: Deutscher Wetterdienst (CC BY 4.0).',
+    a: 'Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert, dazu die Niederschlagsart (HYMEC). Für 24 Stunden kommen der gemessene Niederschlag (RADOLAN), das Wettermodell ICON-D2 und die Stationsvorhersage MOSMIX hinzu; der Wind stammt ebenfalls aus ICON-D2. Datenbasis: Deutscher Wetterdienst (CC BY 4.0). Blitze: Deutscher Wetterdienst, enthält modifizierte EUMETSAT-Meteosat-Daten 2026 (CC BY 4.0).',
   },
   {
     q: 'Wie genau ist die Vorhersage?',
     a: 'Die Vorhersage schreibt die Bewegung der Regengebiete fort. Für die nächste Stunde ist das meist sehr zuverlässig; Schauer, die sich neu bilden, kann sie nicht vorhersehen. Die Regenchance ist eine Schätzung aus der Umgebung des Ortes.',
+  },
+  {
+    q: 'Wie genau sind die Blitze?',
+    a: 'Ein Wettersatellit erkennt sie auf etwa 5 km genau, und nach ein bis zwei Minuten sind sie abrufbar. Schwache Blitze übersieht er: Auch ohne Blitzsymbole auf der Karte kann es blitzen. Vorhergesagt werden Blitze nicht. Blitzregen ersetzt keine Unwetterwarnung.',
   },
   {
     q: 'Warum steht da „Keine Radardaten“?',
@@ -39,7 +43,7 @@ const faq = [
 <Base
   path="/"
   title="Blitzregen – Regenradar für Deutschland"
-  description="Blitzregen zeigt, wann es regnet: animiertes Regenradar für Deutschland von −2 bis +2 Stunden, eine Kurzvorhersage für deinen Ort und auf Wunsch die nächsten 24 Stunden. Für iPhone, iPad, Mac, Apple Watch und Apple TV. Schnell, ohne Werbung, ohne Tracking."
+  description="Blitzregen zeigt, wann es regnet: animiertes Regenradar für Deutschland von −2 bis +2 Stunden mit Blitzen, eine Kurzvorhersage für deinen Ort und auf Wunsch die nächsten 24 Stunden. Für iPhone, iPad, Mac, Apple Watch und Apple TV. Schnell, ohne Werbung, ohne Tracking."
 >
   <script is:inline slot="head">
     // Hide the hero map (in-[.js-intro]:invisible) until motion.ts has set its start, so the end state doesn't
@@ -146,8 +150,8 @@ const faq = [
     </h2>
     <p class="max-w-[34em] text-[18px] text-muted">
       Blitzregen kommt von einem unabhängigen Entwickler aus Deutschland. Kein Abo, kein Upsell und keine Pro-Version:
-      Radar, Kurzvorhersage, 24&nbsp;Stunden und Wind gehören zur App, auf all deinen Geräten. Einfach ein Regenradar, das
-      dir sagt, wann es regnet.
+      Radar, Blitze, Kurzvorhersage, 24&nbsp;Stunden und Wind gehören zur App, auf all deinen Geräten. Einfach ein
+      Regenradar, das dir sagt, wann es regnet.
     </p>
     <a class="mt-3 leading-none" href={store} data-bolt="final">
       <img class="h-14 w-auto" src="/img/badge-app-store-de.svg" width="168" height="56" alt="Laden im App Store" loading="lazy" />

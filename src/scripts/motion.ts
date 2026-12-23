@@ -162,6 +162,12 @@ function features() {
     .from('.day .p24', { y: -30, opacity: 0, duration: 0.45, stagger: 0.35, ease: 'power2.in' })
     .to('#warn', { opacity: 0.2, duration: 0.12, yoyo: true, repeat: 3 });
 
+  // Lightning: the flashes appear one after another, then the last one's distance to the place.
+  gsap
+    .timeline({ scrollTrigger: onEnter('.lightning') })
+    .from('.lightning .bolt', { scale: 0.3, opacity: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: 0.3, ease: 'back.out(2.5)' })
+    .from('#distance', { opacity: 0, duration: 0.4 });
+
   // Wind: dashes flow along the lines.
   const wind = gsap.utils.toArray<SVGPathElement>('.wind').map((path, i) => {
     const length = path.getTotalLength();
