@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { lightningSource } from '../data/sources';
 ---
 <Base path="/impressum.html" title="Impressum – Blitzregen" description="Impressum von Blitzregen.">
   <meta slot="head" name="robots" content="noindex" />
@@ -25,6 +26,6 @@ import Base from '../layouts/Base.astro';
     </address>
 
     <h3>Quellen</h3>
-    <p>Wetterdaten: <a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a>, lizenziert unter CC BY 4.0. Ortsdaten: <a href="https://www.geonames.org" rel="noopener">GeoNames</a>, lizenziert unter CC BY 4.0. Kartendaten: <a href="https://www.naturalearthdata.com" rel="noopener">Natural Earth</a> (gemeinfrei).</p>
+    <p>Wetterdaten: <a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a>, lizenziert unter CC BY 4.0. {lightningSource}. Ortsdaten: <a href="https://www.geonames.org" rel="noopener">GeoNames</a>, lizenziert unter CC BY 4.0. Kartendaten: <a href="https://www.naturalearthdata.com" rel="noopener">Natural Earth</a> (gemeinfrei).</p>
   </article>
 </Base>
