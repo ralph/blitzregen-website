@@ -1,3 +1,3 @@
-/** The licence line for the lightning data; the year is the data's. */
+/** The licence line for the lightning data. It names the data's year: the year of the build. */
 export const lightningSource =
-  'Blitze: Deutscher Wetterdienst, enthält modifizierte EUMETSAT-Meteosat-Daten 2026 (CC BY 4.0)';
+  `Blitze: Deutscher Wetterdienst, enthält modifizierte EUMETSAT-Meteosat-Daten ${new Date().getFullYear()} (CC BY 4.0)`;
