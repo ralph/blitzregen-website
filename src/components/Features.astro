@@ -1,7 +1,8 @@
 ---
 // What the app does: seven cards with a small illustration each, drawn in their end state; motion.ts animates the
 // classes and ids. Two plain cards follow.
-const card = 'feature card flex flex-col gap-3';
+// With two columns, a last card alone in its row fills it.
+const card = 'feature card flex flex-col gap-3 sm:max-lg:last:odd:col-span-2';
 const art = 'h-auto w-full';
 const h3 = 'text-[22px] font-bold';
 const bars = [
@@ -130,8 +131,7 @@ const bolts = [
       <h3 class={h3}>Schnell</h3>
       <p class="text-muted">Die Radardaten werden auf dem Server aufbereitet. Die App lädt nur fertige Bilder und kleine Antworten.</p>
     </div>
-    <!-- The ninth card: with two columns it fills the last row. -->
-    <div class={`${card} sm:max-lg:col-span-2`}>
+    <div class={card}>
       <h3 class={h3}>Ohne Werbung, ohne Tracking</h3>
       <p class="text-muted">Kein Konto, keine Analyse, keine Werbung. Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
     </div>

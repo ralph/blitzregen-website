@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import HeroMap from '../components/HeroMap.astro';
 import TimeTravel from '../components/TimeTravel.astro';
 import Features from '../components/Features.astro';
+import { lightningSource } from '../data/sources';
 import { Picture } from 'astro:assets';
 import radar from '../assets/radar-hell.jpg';
 import intensity from '../assets/intensitaet-dunkel.jpg';
@@ -16,7 +17,7 @@ const pillIcon = 'size-[18px] flex-none fill-none stroke-accent stroke-[1.8]';
 const faq = [
   {
     q: 'Woher kommen die Daten?',
-    a: 'Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert, dazu die Niederschlagsart (HYMEC). Für 24 Stunden kommen der gemessene Niederschlag (RADOLAN), das Wettermodell ICON-D2 und die Stationsvorhersage MOSMIX hinzu; der Wind stammt ebenfalls aus ICON-D2. Datenbasis: Deutscher Wetterdienst (CC BY 4.0). Blitze: Deutscher Wetterdienst, enthält modifizierte EUMETSAT-Meteosat-Daten 2026 (CC BY 4.0).',
+    a: `Vom Deutschen Wetterdienst (DWD): Radarkomposit RV mit Niederschlagsanalyse und -vorhersage, alle fünf Minuten aktualisiert, dazu die Niederschlagsart (HYMEC). Für 24 Stunden kommen der gemessene Niederschlag (RADOLAN), das Wettermodell ICON-D2 und die Stationsvorhersage MOSMIX hinzu; der Wind stammt ebenfalls aus ICON-D2. Datenbasis: Deutscher Wetterdienst (CC BY 4.0). ${lightningSource}.`,
   },
   {
     q: 'Wie genau ist die Vorhersage?',
