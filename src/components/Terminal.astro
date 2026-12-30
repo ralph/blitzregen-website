@@ -1,0 +1,44 @@
+---
+// The Mac app's terminal command, for people and for agents. public/llms.txt says the same in English.
+const code = 'rounded-md bg-bg px-1.5 py-0.5 font-mono text-[0.88em] hyphens-none [overflow-wrap:anywhere]';
+const examples = [
+  ['Regnet es in den nächsten zwei Stunden?', 'blitzregen now Lüneburg'],
+  ['Die nächsten 24 Stunden als JSON', 'blitzregen day 21335 --json'],
+  ['Gewittert es in der Nähe?', 'blitzregen lightning Lüneburg'],
+  ['Die Radarkarte als Bild', 'blitzregen map Lüneburg > karte.jpg'],
+] as const;
+---
+<section id="terminal" class="section-gap scroll-mt-6" aria-labelledby="terminal-title">
+  <h2 id="terminal-title" class="section-title">Im Terminal, auch für Agents.</h2>
+  <p class="mt-3 max-w-[38em] text-muted">
+    Die Mac-App bringt den Befehl <code class="font-mono text-[0.92em] hyphens-none text-ink" translate="no">blitzregen</code> mit. Du fragst damit Regen, Wind und
+    Gewitter im Terminal ab, und Assistenten wie Claude können dir sagen, ob du jetzt trocken nach Hause kommst.
+  </p>
+  <div class="mt-7 grid gap-[18px] md:grid-cols-2">
+    <div class="feature card min-w-0">
+      <h3 class="text-[20px] font-bold">Was er beantwortet</h3>
+      <dl class="mt-3 flex flex-col gap-3">
+        {
+          examples.map(([question, command]) => (
+            <div>
+              <dt class="text-muted">{question}</dt>
+              <dd class="mt-1"><code class={code} translate="no">{command}</code></dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="feature card min-w-0">
+      <h3 class="text-[20px] font-bold">So richtest du ihn ein</h3>
+      <p class="mt-2">
+        Öffne Blitzregen auf dem Mac (ab Version 1.4) und wähle <strong>Blitzregen › Terminal-Befehl einrichten …</strong>{' '}
+        Ohne Einrichtung funktioniert der ganze Pfad:
+        <code class={code} translate="no">/Applications/Blitzregen.app/Contents/Resources/blitzregen</code>
+      </p>
+      <p class="mt-3">
+        <code class={code} translate="no">blitzregen --help</code> zeigt alle Befehle. Sie lesen nur und ändern nichts, und die
+        App muss dafür nicht laufen. Ohne Ort gilt der, den du in der App gewählt hast.
+      </p>
+    </div>
+  </div>
+</section>

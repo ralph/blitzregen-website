@@ -1,0 +1,26 @@
+# Blitzregen
+
+> Regenradar für Deutschland: zeigt, ob und wann es an einem Ort regnet, auf die Minute für die nächsten zwei Stunden und stündlich für die nächsten 24. Dazu Wind und Blitze. App für iPhone, iPad, Mac, Apple Watch und Apple TV, kostenlos. Daten: Deutscher Wetterdienst (CC BY 4.0).
+
+- App Store: https://apps.apple.com/de/app/blitzregen-regenradar/id6825722301
+- Im Browser: https://radar.blitzregen.de
+- Website: https://www.blitzregen.de
+
+## Command line (Mac)
+
+The Mac app has a command line tool, for people and for agents such as Claude. `blitzregen` answers questions such as "Will it rain in Lüneburg in the next two hours?", "How windy will it get today?" or "Is there lightning nearby?" for places in Germany.
+
+    blitzregen now Lüneburg              rain in the next 2 hours
+    blitzregen day 21335 --json          rain in the next 24 hours, by hour, as JSON
+    blitzregen wind Lüneburg             wind and gusts, by hour
+    blitzregen lightning 53.25,10.41     lightning seen nearby
+    blitzregen map Lüneburg > map.jpg    radar map as an image
+    blitzregen --help                    all commands and options
+
+A place is a name, a postcode or coordinates. Without one, the command takes the place chosen in the app.
+
+Is it there? `command -v blitzregen`. If not, the full path works without installing the command, as long as the app is installed: `/Applications/Blitzregen.app/Contents/Resources/blitzregen`.
+
+Install: get Blitzregen from the App Store (version 1.4 or later), open it, and choose Blitzregen › Install Command Line Tool… (in German: Blitzregen › Terminal-Befehl einrichten …).
+
+What is safe: all commands only read. They change nothing in the app or on the Mac, and the app doesn't have to be running.
