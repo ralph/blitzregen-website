@@ -1,0 +1,36 @@
+---
+// The app's actions for Siri and Shortcuts. public/llms.txt says the same in English.
+const phrases = [
+  'Regnet es in Hamburg mit Blitzregen?',
+  'Regnet es heute mit Blitzregen?',
+  'Wie windig ist es in Köln mit Blitzregen?',
+  'Gibt es Blitze mit Blitzregen?',
+] as const;
+const actions = ['Regen abfragen', 'Regen der nächsten 24 Stunden abfragen', 'Wind abfragen', 'Blitze abfragen'] as const;
+---
+<section id="siri" class="section-gap scroll-mt-6" aria-labelledby="siri-title">
+  <h2 id="siri-title" class="section-title">Frag einfach Siri.</h2>
+  <p class="mt-3 max-w-[38em] text-muted">
+    Ab Version 1.4 antwortet Blitzregen auch, ohne dass du die App öffnest: über Siri auf iPhone und iPad und in der App
+    Kurzbefehle, auch auf dem Mac.
+  </p>
+  <div class="mt-7 grid gap-[18px] md:grid-cols-2">
+    <div class="feature card min-w-0">
+      <h3 class="text-[20px] font-bold">Das kannst du Siri fragen</h3>
+      <ul class="mt-3 flex flex-col gap-2">
+        {phrases.map((phrase) => <li>„{phrase}“</li>)}
+      </ul>
+      <p class="mt-3 text-muted">„Blitzregen“ gehört in den Satz, damit Siri weiß, wen du fragst.</p>
+    </div>
+    <div class="feature card min-w-0">
+      <h3 class="text-[20px] font-bold">Aktionen für deine Kurzbefehle</h3>
+      <ul class="mt-3 flex flex-col gap-2">
+        {actions.map((action) => <li>{action}</li>)}
+      </ul>
+      <p class="mt-3 text-muted">
+        Ohne Ort gilt der, den du in der App gewählt hast. Auf dem Mac startet Siri deinen Kurzbefehl, wenn du seinen Namen
+        sagst.
+      </p>
+    </div>
+  </div>
+</section>

@@ -24,3 +24,7 @@ Is it there? `command -v blitzregen`. If not, the full path works without instal
 Install: get Blitzregen from the App Store (version 1.4 or later), open it, and choose Blitzregen › Install Command Line Tool… (in German: Blitzregen › Terminal-Befehl einrichten …).
 
 What is safe: all commands only read. They change nothing in the app or on the Mac, and the app doesn't have to be running.
+
+## Siri and Shortcuts
+
+From version 1.4, on iPhone, iPad and Mac, the Shortcuts app has four actions: "Check for Rain" (German: "Regen abfragen"), "Get Rain for the Next 24 Hours" ("Regen der nächsten 24 Stunden abfragen"), "Get Wind" ("Wind abfragen") and "Check for Lightning" ("Blitze abfragen"). Without a place, they take the one chosen in the app. On iPhone and iPad, Siri also understands sentences with the app's name, such as "Regnet es in Hamburg mit Blitzregen?". On the Mac there are no such sentences; Siri runs a shortcut by the name the person gave it.
